@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SOCCA | IceWorld</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+    :root {
+      --primary-color: #ed8613;
+      --primary-color-dark: #d47911;
+      --text-dark: #1e1e1e;
+      --text-light: #555;
+      --background-light: #f9f9f9;
+      --white: #ffffff;
+      --max-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--background-light);
+      color: var(--text-dark);
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: 0.3s ease;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      color: var(--white);
+      background: var(--primary-color);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-color-dark);
+      transform: scale(1.05);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--primary-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .logo span {
+      color: var(--text-dark);
+    }
+
+    .nav__links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav__links a {
+      color: white;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: white;
+      bottom: -4px;
+      left: 0;
+      transition: 0.3s ease;
+    }
+
+    .nav__links a:hover::after {
+      width: 100%;
+    }
+
+    .nav__btns {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    #cart-btn {
+      background: transparent;
+      color: white;
+      font-size: 1.5rem;
+      position: relative;
+    }
+
+    #cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: red;
+      color: white;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    header {
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+      background: var(--white);
+    }
+
+    .header__image img {
+      width: 100%;
+      max-width: 400px;
+      transition: transform 0.3s ease;
+    }
+
+    .header__image img:hover {
+      transform: scale(1.05);
+    }
+
+    .header__content h1 {
+      font-size: 2.5rem;
+      margin: 1rem 0;
+    }
+
+    .header__content span {
+      color: var(--primary-color);
+    }
+
+    .section__container {
+      max-width: var(--max-width);
+      margin: auto;
+      padding: 3rem 1rem;
+    }
+
+    .popular__grid, .discover__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .popular__card, .discover__card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .popular__card:hover, .discover__card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    .popular__card img, .discover__card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .popular__card__content, .discover__card__content {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .discover__card__btn {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    footer {
+      background: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .subscribe__content form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    .subscribe__content input {
+      padding: 0.75rem;
+      width: 100%;
+      max-width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .header__image img { max-width: 300px; }
+      .header__content h1 { font-size: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav__links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--primary-color-dark);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 999;
+      }
+
+      .nav__links.open {
+        display: flex;
+      }
+
+      .nav__links a {
+        padding: 1rem 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .popular__grid,
+      .discover__grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header__content h1 { font-size: 1.5rem; }
+      .btn { font-size: 0.9rem; padding: 0.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">SOCCA<span>ICE World</span></div>
+    <ul class="nav__links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav__btns">
+      <a href="cart.html" class="btn" id="cart-btn">
+        <i class="ri-shopping-cart-line"></i>
+        <span id="cart-count">0</span>
+      </a>
+      <div class="hamburger" id="hamburger">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header id="home">
+    <div class="header__image">
+      <img src="https://t3.ftcdn.net/jpg/05/68/12/34/360_F_568123469_wPEOJpuXdqbdxmwIHmcH2U6iqYdRIdmn.jpg" alt="Ice Cream"/>
+    </div>
+    <div class="header__content">
+      <h1>WELCOME TO OUR <span>ICE CREAM</span> WORLD</h1>
+      <p>Indulge in a delightful journey of flavors! Discover creamy, delicious ice creams crafted to bring joy to every scoop.</p>
+    </div>
+  </header>
+
+  <!-- Menu Section -->
+  <section class="section__container" id="menu">
+    <h2>Popular Ice-Cream</h2>
+    <div class="popular__grid">
+      <div class="popular__card">
+        <img src="https://www.willcookforfriends.com/wp-content/uploads/2013/08/mango-sorbet.jpg" alt="Mango Tango Sorbet">
+        <div class="popular__card__content">
+          <h4>Mango Tango Sorbet</h4>
+          <h3>$5.49</h3>
+          <div class="discover__card__btn">
+            <button class="btn buy-now" data-name="Mango Tango Sorbet" data-price="5.49">Buy Now</button>
+            <button class="btn add-to-cart" data-name="Mango Tango Sorbet" data-price="5.49" data-img="https://www.willcookforfriends.com/wp-content/uploads/2013/08/mango-sorbet.jpg">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="popular__card">
+        <img src="https://www.thehungrybites.com/wp-content/uploads/2019/06/no-churn-chocolate-ice-cream-recipe.jpg" alt="Chocolate Fudge Delight">
+        <div class="popular__card__content">
+          <h4>Chocolate Fudge Delight</h4>
+          <h3>$5.99</h3>
+          <div class="discover__card__btn">
+            <button class="btn buy-now" data-name="Chocolate Fudge Delight" data-price="5.99">Buy Now</button>
+            <button class="btn add-to-cart" data-name="Chocolate Fudge Delight" data-price="5.99" data-img="https://www.thehungrybites.com/wp-content/uploads/2019/06/no-churn-chocolate-ice-cream-recipe.jpg">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="popular__card">
+        <img src="https://plus.unsplash.com/premium_photo-1695868328790-cdc6ca6c6013?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fHZhbmlsbGElMjBiZWFufGVufDB8fDB8fHww" alt="Vanilla Bean Bliss">
+        <div class="popular__card__content">
+          <h4>Vanilla Bean Bliss</h4>
+          <h3>$4.99</h3>
+          <div class="discover__card__btn">
+            <button class="btn buy-now" data-name="Vanilla Bean Bliss" data-price="4.99">Buy Now</button>
+            <button class="btn add-to-cart" data-name="Vanilla Bean Bliss" data-price="4.99" data-img="https://plus.unsplash.com/premium_photo-1695868328790-cdc6ca6c6013?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fHZhbmlsbGElMjBiZWFufGVufDB8fDB8fHww">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section__container" id="categories">
+    <h2>Discover New Flavors</h2>
+    <div class="discover__grid">
+      <div class="discover__card">
+        <img src="https://static.vecteezy.com/system/resources/previews/036/489/702/large_2x/ai-generated-strawberry-ice-cream-in-a-bowl-with-fresh-strawberries-delicious-vertical-mobile-wallpaper-free-photo.jpg" alt="Strawberry Cream Dream">
+        <div class="discover__card__content">
+          <h4>Strawberry Cream Dream</h4>
+          <h3>$6.49 <span>20% Off</span></h3>
+          <div class="discover__card__btn">
+            <button class="btn buy-now" data-name="Strawberry Cream Dream" data-price="6.49">Buy Now</button>
+            <button class="btn add-to-cart" data-name="Strawberry Cream Dream" data-price="6.49" data-img="https://static.vecteezy.com/system/resources/previews/036/489/702/large_2x/ai-generated-strawberry-ice-cream-in-a-bowl-with-fresh-strawberries-delicious-vertical-mobile-wallpaper-free-photo.jpg">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="discover__card">
+        <img src="https://i.pinimg.com/736x/05/39/b3/0539b3a9c694d7890051804b9994bc2c.jpg" alt="Double Chocolate Crunch">
+        <div class="discover__card__content">
+          <h4>Double Chocolate Crunch</h4>
+          <h3>$6.99 <span>50% Off</span></h3>
+          <div class="discover__card__btn">
+            <button class="btn buy-now" data-name="Double Chocolate Crunch" data-price="6.99">Buy Now</button>
+            <button class="btn add-to-cart" data-name="Double Chocolate Crunch" data-price="6.99" data-img="https://i.pinimg.com/736x/05/39/b3/0539b3a9c694d7890051804b9994bc2c.jpg">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscribe -->
+  <section class="section__container subscribe__content" id="contact">
+    <h2>Subscribe to Get Updates Every Week</h2>
+    <form>
+      <input type="email" placeholder="Enter your email" required />
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Made with ❤️ by SOCCA. All rights reserved © 2025</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const cartCount = document.getElementById("cart-count");
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav__links");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cartCount.innerText = cart.length;
+    }
+
+    document.querySelectorAll(".add-to-cart").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.name;
+        const price = parseFloat(btn.dataset.price);
+        const img = btn.dataset.img;
+
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push({ name, price, img });
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(`${name} added to cart!`);
+        updateCartCount();
+      });
+    });
+
+    document.querySelectorAll(".buy-now").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.name;
+        alert(`Order Confirmed for ${name}!`);
+      });
+    });
+
+    document.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Subscribed!!");
+      this.querySelector("input").value = "";
+    });
+
+    document.addEventListener("DOMContentLoaded", updateCartCount);
+  </script>
+</body>
+</html>
